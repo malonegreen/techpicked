@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-07-26T07:31:26.816591+00:00",
+  "total_candidates": 200,
+  "selected": 15,
+  "keywords": [
+    {
+      "keyword": "best budget action cameras",
+      "source": "google_trends_rising",
+      "category": "cameras",
+      "trend_pct": 21000,
+      "score": 85
+    },
+    {
+      "keyword": "best budget 3d printers",
+      "source": "google_trends_rising",
+      "category": "printers",
+      "trend_pct": 5300,
+      "score": 75
+    },
+    {
+      "keyword": "best budget phones",
+      "source": "modifier_template",
+      "category": "phones",
+      "score": 65
+    },
+    {
+      "keyword": "best budget phone",
+      "source": "variant_template",
+      "category": "phones",
+      "score": 65
+    },
+    {
+      "keyword": "best budget tablets",
+      "source": "modifier_template",
+      "category": "tablets",
+      "score": 65
+    },
+    {
+      "keyword": "best budget tablet",
+      "source": "variant_template",
+      "category": "tablets",
+      "score": 65
+    },
+    {
+      "keyword": "best home printers 2026",
+      "source": "google_trends_rising",
+      "category": "printers",
+      "trend_pct": 16300,
+      "score": 65
+    },
+    {
+      "keyword": "best smart home under $25",
+      "source": "modifier_template",
+      "category": "smart-home",
+      "score": 65
+    },
+    {
+      "keyword": "best smart home under $50",
+      "source": "modifier_template",
+      "category": "smart-home",
+      "score": 65
+    },
+    {
+      "keyword": "best smart home under $100",
+      "source": "modifier_template",
+      "category": "smart-home",
+      "score": 65
+    },
+    {
+      "keyword": "best color laser printers",
+      "source": "google_trends_rising",
+      "category": "printers",
+      "trend_pct": 1100,
+      "score": 60
+    },
+    {
+      "keyword": "best photo printers",
+      "source": "google_trends_rising",
+      "category": "printers",
+      "trend_pct": 700,
+      "score": 60
+    },
+    {
+      "keyword": "best cameras for vlogging",
+      "source": "google_trends_rising",
+      "category": "cameras",
+      "trend_pct": 1500,
+      "score": 60
+    },
+    {
+      "keyword": "best laptops under $300",
+      "source": "modifier_template",
+      "category": "laptops",
+      "score": 55
+    },
+    {
+      "keyword": "best laptops under $500",
+      "source": "modifier_template",
+      "category": "laptops",
+      "score": 55
+    }
+  ]
+}

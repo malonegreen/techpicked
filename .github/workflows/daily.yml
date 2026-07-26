@@ -1,0 +1,92 @@
+name: Daily Article Generate
+
+on:
+  schedule:
+    # 13:00 UTC daily (~6am PT / 9am ET)
+    - cron: "0 13 * * *"
+    # Quarterly-ish freshness: first of month 15:00 UTC
+    - cron: "0 15 1 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "generate (new) or refresh (stale)"
+        required: false
+        default: "generate"
+        type: choice
+        options:
+          - generate
+          - refresh
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Decide mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 15 1 * *" ]; then
+            echo "mode=refresh" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.inputs.mode }}" = "refresh" ]; then
+            echo "mode=refresh" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=generate" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate or refresh article
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "refresh" ]; then
+            npm run refresh
+          else
+            npm run generate
+          fi
+
+      - name: Build site
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_GSC_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GSC_VERIFICATION }}
+        run: npm run build
+
+      - name: Commit and push
+        run: |
+          git config user.name "techpicked-bot"
+          git config user.email "bot@techpicked.com"
+          git add content/articles data/state.json public/heroes public/*.txt || true
+          if git diff --staged --quiet; then
+            echo "No content changes to commit"
+            exit 0
+          fi
+          git commit -m "content: daily article $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: IndexNow submit
+        if: success()
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          npm run indexnow -- --from-state || echo "IndexNow skipped/failed (non-fatal)"

@@ -1,0 +1,15 @@
+{
+  "run_at": "2026-07-26T07:37:59.942121+00:00",
+  "existing_articles": 5,
+  "trends_found": 1,
+  "new_opportunities": 1,
+  "stale_articles": 0,
+  "actions": [
+    {
+      "type": "generate_new",
+      "keyword": "apple iphone upgrade program",
+      "source": "google_trends_rss",
+      "category": "phones"
+    }
+  ]
+}
